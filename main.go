@@ -6,6 +6,7 @@ import (
 	"html/template"
 	"math/big"
 	"net/http"
+	"os"
 	"strconv"
 )
 
@@ -86,6 +87,11 @@ func main() {
 	http.Handle("/static/", http.StripPrefix("/static/", http.FileServer(http.Dir("static"))))
 	http.HandleFunc("/", gameHandler)
 	http.HandleFunc("/reset", resetHandler)
+
+	port := os.Getenv("PORT")
+	if port == "" {
+		port = "8080" // default untuk local testing
+	}
 
 	fmt.Println("🚀 Server berjalan di http://localhost:8080")
 	fmt.Println("Tekan Ctrl+C untuk berhenti")
