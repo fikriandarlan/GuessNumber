@@ -93,9 +93,9 @@ func main() {
 		port = "8080" // default untuk local testing
 	}
 
-	fmt.Println("🚀 Server berjalan di http://localhost:8080")
+	fmt.Printf("🚀 Server berjalan di http://localhost:%s\n", port)
 	fmt.Println("Tekan Ctrl+C untuk berhenti")
-	http.ListenAndServe(":8080", nil)
+	http.ListenAndServe(":"+port, nil)
 }
 
 func gameHandler(w http.ResponseWriter, r *http.Request) {
